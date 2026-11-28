@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingBottom="10dp"
+            android:text="AQL — بناء السيناريوهات والاختبار"
+            android:textColor="#111111"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="نوع الخطوة / الإجراء"
+            android:textColor="#222222" />
+
+        <Spinner
+            android:id="@+id/spinnerAction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="معامل A"
+            android:textColor="#222222" />
+
+        <EditText
+            android:id="@+id/etParamA"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Param A"
+            android:inputType="text" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:text="معامل B"
+            android:textColor="#222222" />
+
+        <EditText
+            android:id="@+id/etParamB"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Param B"
+            android:inputType="text" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:text="معامل C"
+            android:textColor="#222222" />
+
+        <EditText
+            android:id="@+id/etParamC"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Param C"
+            android:inputType="text" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:text="معامل D"
+            android:textColor="#222222" />
+
+        <EditText
+            android:id="@+id/etParamD"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Param D"
+            android:inputType="text" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="6dp"
+            android:text="الانتظار بعد الخطوة (ثانية)"
+            android:textColor="#222222" />
+
+        <EditText
+            android:id="@+id/etWaitAfter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="0"
+            android:inputType="numberDecimal" />
+
+        <Button
+            android:id="@+id/btnAddStep"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="إضافة خطوة" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnRemoveLast"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="حذف الأخيرة" />
+
+            <Button
+                android:id="@+id/btnClearSteps"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="مسح الكل" />
+        </LinearLayout>
+
+        <ListView
+            android:id="@+id/lvSteps"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:layout_marginTop="8dp"
+            android:background="#F5F5F5"
+            android:nestedScrollingEnabled="true" />
+
+        <Button
+            android:id="@+id/btnStartTest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#2E7D32"
+            android:text="بدء الاختبار"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnAbortTest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:backgroundTint="#C62828"
+            android:text="إيقاف الاختبار"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvTestStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:textColor="#111111"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvTestLive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#EEEEEE"
+            android:fontFamily="monospace"
+            android:padding="8dp"
+            android:layout_marginTop="6dp"
+            android:textColor="#111111"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
