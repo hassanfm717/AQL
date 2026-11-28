@@ -300,12 +300,12 @@ class IntelligentCore {
         predictor.update(dt, gpsVx, gpsVy, targetVx, targetVy, batteryV, timeMs)
         lastWindSpeed = predictor.getWindSpeed()
         if (commReceived) commMonitor.onReceived(timeMs) else commMonitor.onMissed()
-        val commQuality = commMonitor.quality()
-        lastCommQuality = commQuality
+        val q = commMonitor.quality()
+        lastCommQuality = q
         wind.update(targetVx, targetVy, gpsVx, gpsVy)
-        val risk = predictor.assessRisk(batteryV, minV, homeDistM, maxSpeed, lastWindSpeed, commQuality)
+        val risk = predictor.assessRisk(batteryV, minV, homeDistM, maxSpeed, lastWindSpeed, q)
         lastRisk = risk
-        lastDecision = arbiter.arbitrate(risk, commQuality, missionProgress)
+        lastDecision = arbiter.arbitrate(risk, q, missionProgress)
         tuner.tune(pidRoll, lastWindSpeed, 3.0)
         tuner.tune(pidPitch, lastWindSpeed, 3.0)
     }
