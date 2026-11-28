@@ -288,7 +288,7 @@ class IntelligentCore {
     var lastDecision: MissionArbiter.Decision? = null
     var lastRisk: PredictorEngine.RiskAssessment? = null
     var lastWindSpeed = 0.0
-    var lastCommQuality = 1.0
+    var lastCommQuality = 1.0f
 
     fun tick(timeMs: Long, dt: Double,
              gpsVx: Double, gpsVy: Double,
@@ -300,11 +300,12 @@ class IntelligentCore {
         predictor.update(dt, gpsVx, gpsVy, targetVx, targetVy, batteryV, timeMs)
         lastWindSpeed = predictor.getWindSpeed()
         if (commReceived) commMonitor.onReceived(timeMs) else commMonitor.onMissed()
-        lastCommQuality = commMonitor.quality()
+        val commQuality = commMonitor.quality()
+        lastCommQuality = commQuality
         wind.update(targetVx, targetVy, gpsVx, gpsVy)
-        val risk = predictor.assessRisk(batteryV, minV, homeDistM, maxSpeed, lastWindSpeed, lastCommQuality)
+        val risk = predictor.assessRisk(batteryV, minV, homeDistM, maxSpeed, lastWindSpeed, commQuality)
         lastRisk = risk
-        lastDecision = arbiter.arbitrate(risk, lastCommQuality, missionProgress)
+        lastDecision = arbiter.arbitrate(risk, commQuality, missionProgress)
         tuner.tune(pidRoll, lastWindSpeed, 3.0)
         tuner.tune(pidPitch, lastWindSpeed, 3.0)
     }
