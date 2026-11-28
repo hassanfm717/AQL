@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AQL — مهمة كاملة"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingBottom="8dp"/>
+
+        <TextView android:id="@+id/tvGps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="GPS: ..."
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:background="#EEEEEE"
+            android:padding="8dp"
+            android:layout_marginBottom="8dp"/>
+
+        <Button android:id="@+id/btnUseCurrentGps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="اعتماد الموقع الحالي كنقطة انطلاق"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="نقطة الانطلاق Lat" android:paddingTop="8dp"/>
+        <EditText android:id="@+id/etStartLat"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="نقطة الانطلاق Lon"/>
+        <EditText android:id="@+id/etStartLon"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="الهدف Lat" android:paddingTop="8dp"/>
+        <EditText android:id="@+id/etTargetLat"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="الهدف Lon"/>
+        <EditText android:id="@+id/etTargetLon"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="الارتفاع الأقصى (m)" android:paddingTop="8dp"/>
+        <EditText android:id="@+id/etMaxAlt"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="السرعة (m/s)"/>
+        <EditText android:id="@+id/etSpeed"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal"/>
+
+        <CheckBox android:id="@+id/cbUseStartAsHome"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="نقطة العودة = نقطة الانطلاق"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Home Lat"/>
+        <EditText android:id="@+id/etHomeLat"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Home Lon"/>
+        <EditText android:id="@+id/etHomeLon"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="numberDecimal"/>
+
+        <CheckBox android:id="@+id/cbRecordVideo"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="تسجيل فيديو الرحلة"/>
+
+        <CheckBox android:id="@+id/cbPhotoTarget"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="تصوير الهدف من 8 زوايا"/>
+
+        <CheckBox android:id="@+id/cbRTH"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="العودة للـ Home بعد التصوير"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Hover Throttle (1450)" android:paddingTop="8dp"/>
+        <EditText android:id="@+id/etThrottle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="number"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="AUX ARM (1300)"/>
+        <EditText android:id="@+id/etAuxArm"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="number"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="AUX ANGLE (1800)"/>
+        <EditText android:id="@+id/etAuxAngle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="number"/>
+
+        <Button android:id="@+id/btnStart"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="بدء المهمة"
+            android:backgroundTint="#2E7D32"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="16dp"/>
+
+        <Button android:id="@+id/btnTesting"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="واجهة الاختبار Testing"
+            android:layout_marginTop="8dp"/>
+
+        <Button android:id="@+id/btnStop"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="إيقاف طوارئ"
+            android:backgroundTint="#C62828"
+            android:textColor="#FFFFFF"
+            android:enabled="false"
+            android:layout_marginTop="8dp"/>
+
+        <TextView android:id="@+id/tvStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="16dp"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
+
+        <TextView android:id="@+id/tvLive"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:fontFamily="monospace"
+            android:textSize="12sp"/>
+    </LinearLayout>
+</ScrollView>
